@@ -429,9 +429,10 @@ WIRELESS_CHECKS = [
     ("regulatory database shipped and signed",
      "ls /usr/lib/firmware/regulatory.db /usr/lib/firmware/regulatory.db.p7s | wc -l", r"^2$"),
     ("simulated radios appear",
+     # Radios, not interfaces: iwd deletes and recreates the interfaces.
      "modprobe mac80211_hwsim radios=2 && for i in $(seq 20); do "
-     "[ $(ls -d /sys/class/net/wlan* 2>/dev/null | wc -l) -ge 2 ] && break; sleep 1; done; "
-     "ls -d /sys/class/net/wlan* | wc -l", r"^2$"),
+     "[ $(ls -d /sys/class/ieee80211/phy* 2>/dev/null | wc -l) -ge 2 ] && break; sleep 1; done; "
+     "ls -d /sys/class/ieee80211/phy* | wc -l", r"^2$"),
     ("iwd sees both", "for i in $(seq 20); do iwctl device list 2>/dev/null | grep -c station "
      "| grep -q 2 && break; sleep 1; done; iwctl device list | grep -c station", r"^2$"),
     ("an access point with a passphrase", "worm fw allow 67/udp > /dev/null; "

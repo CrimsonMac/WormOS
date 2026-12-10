@@ -1652,6 +1652,10 @@ initramfs inside LUKS.
   button opens the menu. `autostart` starts swaybg with the wallpaper
   (2560x1440, drawn at build time with pycairo by `wallpaper.py`) and, once
   per user, a welcome terminal showing the full guide (`welcome --full`).
+- `/usr/bin/xdg-terminal-exec` (GLib runs it for `Terminal=true` entries)
+  runs `foot -- PROGRAM ARGS`: up to 1.20 the `--` was missing, and foot
+  took a program's options for its own (Disk usage, `ncdu --color dark`,
+  never opened).
 - foot starts login shells, so every new terminal reads `/etc/profile`;
   `/etc/profile.d/motd.sh` runs `welcome` (system details, main commands
   and a random line from `/usr/share/wormos/tips`) in interactive shells
