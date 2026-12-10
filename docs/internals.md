@@ -428,7 +428,11 @@ initramfs inside LUKS.
   installed whose content, mode and owner are what the new version ships
   is left in place (`unchanged_file`): the package's copy is still read
   and checked, but nothing is written, so the file keeps sharing its
-  blocks with the snapshots and no hook runs for it.
+  blocks with the snapshots and no hook runs for it. A change applied to
+  the running system (live apply, since 1.20) keeps them too: `live_copy`
+  skips a file whose staged copy is still the same inode (the staged root
+  is a snapshot of the running one) with the same size, mode, owner and
+  times. Up to 1.20 it copied every file of the package.
 - `src/wh/`: `wh.c` (commands, transactions), `repo.c` (index, signatures,
   downloads via curl), `db.c` (installed database), `pkg.c` (tar reader using
   openat2 `RESOLVE_IN_ROOT`, capabilities, groups), `sig.c` and `wsign.c`
@@ -1653,9 +1657,10 @@ initramfs inside LUKS.
   (2560x1440, drawn at build time with pycairo by `wallpaper.py`) and, once
   per user, a welcome terminal showing the full guide (`welcome --full`).
 - `/usr/bin/xdg-terminal-exec` (GLib runs it for `Terminal=true` entries)
-  runs `foot -- PROGRAM ARGS`: up to 1.20 the `--` was missing, and foot
-  took a program's options for its own (Disk usage, `ncdu --color dark`,
-  never opened).
+  runs `foot -o main.login-shell=no -- PROGRAM ARGS`. Up to 1.20 the `--`
+  was missing, so foot took a program's options for its own, and foot.ini's
+  `login-shell=yes` started the program as `-ncdu`, which ncdu parses as
+  options: Disk usage (`ncdu --color dark`) never opened.
 - foot starts login shells, so every new terminal reads `/etc/profile`;
   `/etc/profile.d/motd.sh` runs `welcome` (system details, main commands
   and a random line from `/usr/share/wormos/tips`) in interactive shells

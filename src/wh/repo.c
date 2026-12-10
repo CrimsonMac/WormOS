@@ -150,8 +150,10 @@ int index_load(struct index *idx, const char *path)
 
 		/* A cut line would lose packages without a word (wh before
 		 * 1.21 dropped the end of a long recommends list). */
-		if (!strchr(line, '\n') && !feof(f))
+		if (!strchr(line, '\n') && !feof(f)) {
+			fclose(f);
 			die("%s: a line is longer than %zu characters", path, sizeof(line) - 2);
+		}
 		t = trim(line);
 
 		if (!*t || *t == '#')
