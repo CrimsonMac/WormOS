@@ -654,6 +654,12 @@ TOOL_CHECKS = [
     ("whois, traceroute, ethtool", "whois --version | head -1; traceroute --version; "
      "ethtool --version", r"^Version 5\.6(.|\n)*traceroute.*2\.1(.|\n)*ethtool version 7"),
     ("the standard edition's package", "wh list | grep -c '^wormos-standard '", r"^1$"),
+    # Every program the edition recommends is there (wh before 1.21 cut
+    # long lists, and the last one, tool-menus, never arrived).
+    ("every recommended program installed",
+     "for p in $(cat /usr/share/wormos/editions/standard); do [ -d /usr/lib/wh/db/$p ] || "
+     "echo missing $p; done; echo checked",
+     r"^checked$"),
     ("btop, mc, fastfetch, gdb", "btop --version | head -1; mc --version | head -1; "
      "fastfetch --version; gdb --version | head -1",
      r"^btop version: \S*1\.4\.\d+(.|\n)*GNU Midnight Commander 4\.8(.|\n)*fastfetch 2\.(.|\n)*GNU gdb"),
