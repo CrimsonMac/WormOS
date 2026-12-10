@@ -78,6 +78,12 @@ AFTER_CHECKS = [
      "a=$(wh list | awk '$1 == \"wh\" {{print $2}}'); "
      "b=$(wh --repo {repo} info wh | sed -n 's/^Version: *//p'); "
      "[ -n \"$a\" ] && [ \"$a\" = \"$b\" ] && echo same $a", r"^same 0\.1\.0-\d+$"),
+    # Every program the edition recommends (1.21: older wh cut the list,
+    # and tool-menus, its last entry, never arrived).
+    ("every recommended program installed",
+     "for p in $(cat /usr/share/wormos/editions/standard); do [ -d /usr/lib/wh/db/$p ] || "
+     "grep -qx \"$p\" /usr/lib/wh/declined 2>/dev/null || echo missing $p; done; echo checked",
+     r"^checked$"),
     # Applets that busybox gave up: their packages must have taken over.
     ("replaced commands still there",
      "for c in less tar cpio unzip xz unxz bzip2 bzcat tree lsof vi xxd strings; do "
