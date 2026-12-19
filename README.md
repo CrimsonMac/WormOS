@@ -150,6 +150,12 @@ each feature and its limits.
 | [User guide](docs/guide.md) | Editions, desktop, terminal, snapshots, packages, firewall, anonymous mode, Tor Browser, blackholes, tool kits |
 | [Building and testing](docs/building.md) | Requirements, building from source, the test suites, CI, recipes |
 | [Internals](docs/internals.md) | How the image, boot, snapshots, packages, wormholes and sandboxes work |
+| [Development](docs/development.md) | Rules for changes, where things are documented, working in parallel |
+| [Releasing](docs/releasing.md) | Release procedure for WormOS and Amnesia, how much to test |
+| [Design decisions](docs/decisions.md) | The choices behind WormOS, with dates and reasons |
+| [History](docs/history.md) | What every release changed, found and passed |
+| [Known issues](docs/known-issues.md) | Open problems, untested areas, planned work |
+| [Lessons learned](docs/lessons.md) | Pitfalls met while building and testing |
 | [Legal](docs/legal.md) | Licenses, source code, trademarks, privacy |
 | [Security policy](SECURITY.md) | Supported versions and how to report a vulnerability |
 
